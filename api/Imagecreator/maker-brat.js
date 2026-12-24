@@ -55,7 +55,7 @@ module.exports = {
   name: 'Brat Maker',
   desc: 'Brat sticker generator. Optional: format=webp|png (default png), blur=0-10 (default 0). Supports GET and POST.',
   category: 'Imagecreator',
-  path: '/api/maker/brat?apikey=&text=',
+  path: '/api/imagecreator/brat?apikey=&text=',
   methods: ['GET', 'POST'],
   async run(req, res) {
     const input = { ...req.query, ...(req.method === 'POST' ? req.body : {}) };
