@@ -9,8 +9,10 @@
           "api/**",
           "src/**",
           "public/**",
-          "node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-400-normal.woff2"
-        ]
+          "node_modules/@fontsource/archivo-narrow/files/archivo-narrow-latin-400-normal.woff2",
+          "node_modules/ffmpeg-static/ffmpeg"
+        ],
+        "maxLambdaSize": "150mb"
       }
     }
   ],
