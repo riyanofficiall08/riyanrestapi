@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIYANREST</title>
+<meta name="description" content="RIYANREST: browse and test API endpoints in real time.">
+<meta name="application-name" content="RIYANREST">
+<meta name="theme-color" content="#ffd600">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RIYANREST">
+<meta property="og:title" content="RIYANREST">
+<meta property="og:description" content="Browse and test API endpoints in real time.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RIYANREST">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="loadingScreen" class="loading"><div class="loader"></div><p>Loading RIYANREST</p></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/">RIYANREST</a>
+    <nav>
+      <button type="button" id="accountButton" class="btn blue">Login / Daftar</button>
+      <button type="button" class="btn pink" data-open-qris><span class="material-icons" aria-hidden="true">local_cafe</span>TRAKTIR KOPI</button>
+      <a id="contactLink" class="btn lime" href="#" target="_blank" rel="noopener"><span class="material-icons" aria-hidden="true">chat</span><span class="wide">Info API</span></a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero box">
+    <span class="online">Online</span>
+    <h1 id="titleApi">RIYANREST</h1>
+    <p id="descApi">Explore and test API endpoints in real time.</p>
+  </section>
+  <dl class="stats">
+    <div class="box blue"><dt>Endpoints</dt><dd id="totalApis">0</dd></div>
+    <div class="box orange"><dt>Categories</dt><dd id="totalCategories">0</dd></div>
+    <div class="box lime"><dt>Battery</dt><dd id="batteryLevel">100%</dd></div>
+  </dl>
+  <input type="search" id="searchInput" class="field search" placeholder="Search API endpoints..." aria-label="Search API endpoints">
+  <p id="noResults" class="box empty" hidden>No results found. Try different keywords.</p>
+  <div id="apiList"></div>
+</main>
+<footer>
+  <div class="wrap">
+    <p id="footer">© RIYANREST</p>
+    <button type="button" class="btn yellow" data-open-qris><span class="material-icons" aria-hidden="true">local_cafe</span>TRAKTIR KOPI</button>
+  </div>
+</footer>
+<dialog id="qrisModal" aria-label="QRIS">
+  <button type="button" class="btn icon close" aria-label="Close"><span class="material-icons" aria-hidden="true">close</span></button>
+  <img id="qrisImage" src="/qris.png" alt="QRIS">
+  <p id="qrisMissing" class="box" hidden>public/qris.png</p>
+</dialog>
+<dialog id="accountModal" class="box" aria-labelledby="accountTitle">
+  <button type="button" class="btn icon close" aria-label="Close"><span class="material-icons" aria-hidden="true">close</span></button>
+  <h2 id="accountTitle">Akun RIYANREST</h2>
+  <form id="authForm">
+    <div><label for="username">Username</label><input class="field" id="username" name="username" autocomplete="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+"></div>
+    <div><label for="password">Password</label><input class="field" id="password" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128"></div>
+    <div class="row">
+      <button type="submit" class="btn yellow" value="login">Login</button>
+      <button type="submit" class="btn lime" value="register">Daftar</button>
+    </div>
+  </form>
+  <div id="accountPanel" hidden>
+    <p>Login sebagai <strong id="accountName"></strong></p>
+    <label for="apiKey">API key</label>
+    <input class="field" id="apiKey" readonly placeholder="Belum ada API key">
+    <div class="row">
+      <button type="button" class="btn yellow" id="generateKey">Generate</button>
+      <button type="button" class="btn" id="copyKey">Copy</button>
+      <button type="button" class="btn pink" id="revokeKey">Revoke</button>
+      <button type="button" class="btn orange" id="logout">Logout</button>
+    </div>
+  </div>
+</dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="/script.js"></script>
+</body>
+</html>

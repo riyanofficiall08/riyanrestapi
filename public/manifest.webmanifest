@@ -1,0 +1,9 @@
+{
+  "name": "RIYANREST",
+  "short_name": "RIYANREST",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffdf5",
+  "theme_color": "#ffd600",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
